@@ -1,0 +1,68 @@
+{
+  "updated_at": "2026-12-17 12:53 WIB",
+  "stocks": {
+    "NCKL": {
+      "price": 705,
+      "prev_close": 695,
+      "change_pct": 1.44,
+      "volume": 7103400,
+      "eps": 177.67,
+      "pe": 3.97,
+      "pbv": 0.94
+    },
+    "ITMG": {
+      "price": 25000,
+      "prev_close": 24900,
+      "change_pct": 0.4,
+      "volume": 370000,
+      "eps": 3449.78,
+      "pe": 7.25,
+      "pbv": 14084.51
+    },
+    "BBCA": {
+      "price": 5675,
+      "prev_close": 5700,
+      "change_pct": -0.44,
+      "volume": 56441700,
+      "eps": 483.0,
+      "pe": 11.75,
+      "pbv": 2.46
+    },
+    "BMRI": {
+      "price": 3770,
+      "prev_close": 3800,
+      "change_pct": -0.79,
+      "volume": 34300000,
+      "eps": 679.95,
+      "pe": 5.54,
+      "pbv": 1.2
+    },
+    "ADRO": {
+      "price": 2330,
+      "prev_close": 2320,
+      "change_pct": 0.43,
+      "volume": 11784400,
+      "eps": 396.38,
+      "pe": 5.88,
+      "pbv": 13314.29
+    },
+    "INTP": {
+      "price": 6125,
+      "prev_close": 6150,
+      "change_pct": -0.41,
+      "volume": 278400,
+      "eps": 752.86,
+      "pe": 8.14,
+      "pbv": 0.88
+    },
+    "CPIN": {
+      "price": 2130,
+      "prev_close": 2130,
+      "change_pct": 0.0,
+      "volume": 4886300,
+      "eps": 455.0,
+      "pe": 4.68,
+      "pbv": 0.96
+    }
+  }
+}
