@@ -4,7 +4,7 @@ import yfinance as yf
 
 TICKERS = ["NCKL", "ITMG", "BBCA", "BMRI", "ADRO", "INTP", "CPIN"]
 
-# Ambil kurs USD/IDR terbaru untuk konversi emiten yang lapkeu-nya USD
+# Ambil kurs USD/IDR terbaru
 try:
     fx_hist = yf.Ticker("USDIDR=X").history(period="5d")
     USD_IDR = float(fx_hist["Close"].iloc[-1]) if not fx_hist.empty else 16000.0
@@ -32,26 +32,33 @@ for code in TICKERS:
     volume = int(hist["Volume"].iloc[-1])
 
     info = ticker.info or {}
-    fin_currency = (info.get("financialCurrency") or "IDR").upper()
-    fx = USD_IDR if fin_currency == "USD" else 1.0
-
-    # Konversi EPS dan Book Value ke IDR jika laporan keuangan dalam USD
     raw_eps = info.get("trailingEps")
     raw_bvps = info.get("bookValue")
     raw_pe = info.get("trailingPE")
     raw_pbv = info.get("priceToBook")
 
-    eps_idr = raw_eps * fx if raw_eps else None
-    bvps_idr = raw_bvps * fx if raw_bvps else None
+    # Cek EPS: jika raw_eps terlalu kecil dibanding harga (seolah-olah USD), baru kalikan kurs
+    eps_idr = raw_eps
+    if raw_eps and raw_eps > 0:
+        implied_pe = last_close / raw_eps
+        if implied_pe > 500:  # berarti raw_eps kemungkinan besar dalam USD
+            eps_idr = raw_eps * USD_IDR
 
-    # Hitung ulang PBV & PER dari angka yang sudah satu mata uang (IDR)
-    pbv = (last_close / bvps_idr) if (bvps_idr and bvps_idr > 0) else raw_pbv
-    if pbv and pbv > 500:  # pengaman ekstra jika raw_pbv belum terkonversi
-        pbv = pbv / USD_IDR
+    # Cek BVPS: jika last_close / raw_bvps > 500, berarti raw_bvps masih dalam USD
+    bvps_idr = raw_bvps
+    if raw_bvps and raw_bvps > 0:
+        implied_pbv = last_close / raw_bvps
+        if implied_pbv > 500:
+            bvps_idr = raw_bvps * USD_IDR
 
+    # Hitung ulang PER & PBV dari angka yang sudah sama-sama IDR
     pe = (last_close / eps_idr) if (eps_idr and eps_idr > 0) else raw_pe
     if pe and pe > 1000:
         pe = pe / USD_IDR
+
+    pbv = (last_close / bvps_idr) if (bvps_idr and bvps_idr > 0) else raw_pbv
+    if pbv and pbv > 500:
+        pbv = pbv / USD_IDR
 
     results["stocks"][code] = {
         "price": round(last_close),
@@ -61,7 +68,7 @@ for code in TICKERS:
         "eps": round(eps_idr, 2) if eps_idr else None,
         "pe": round(pe, 2) if pe else None,
         "pbv": round(pbv, 2) if pbv else None,
-        "financial_currency": fin_currency,
+        "financial_currency": (info.get("financialCurrency") or "IDR").upper(),
     }
 
 with open("stocks.json", "w", encoding="utf-8") as f:
