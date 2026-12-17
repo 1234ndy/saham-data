@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 13:09 WIB",
+  "updated_at": "2026-12-17 13:33 WIB",
   "usd_idr": 18442,
   "stocks": {
     "NCKL": {
@@ -17,8 +17,8 @@
       "prev_close": 24900,
       "change_pct": 0.4,
       "volume": 370000,
-      "eps": 63621027.18,
-      "pe": 0.0,
+      "eps": 3449.78,
+      "pe": 7.25,
       "pbv": 0.76,
       "financial_currency": "USD"
     },
@@ -27,8 +27,8 @@
       "prev_close": 5700,
       "change_pct": -0.44,
       "volume": 56441700,
-      "eps": 489.22,
-      "pe": 11.6,
+      "eps": 483.0,
+      "pe": 11.75,
       "pbv": 2.46,
       "financial_currency": "IDR"
     },
@@ -47,8 +47,8 @@
       "prev_close": 2320,
       "change_pct": 0.43,
       "volume": 11784400,
-      "eps": 7310039.96,
-      "pe": 0.0,
+      "eps": 396.38,
+      "pe": 5.88,
       "pbv": 0.72,
       "financial_currency": "USD"
     },
