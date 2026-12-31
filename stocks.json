@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30 17:40 WIB",
-  "usd_idr": 18480,
+  "updated_at": "2026-12-31 17:43 WIB",
+  "usd_idr": 18418,
   "stocks": {
     "NCKL": {
       "price": 620,
@@ -47,8 +47,8 @@
       "prev_close": 2230,
       "change_pct": 1.35,
       "volume": 30823200,
-      "eps": 396.38,
-      "pe": 5.7,
+      "eps": 371.4,
+      "pe": 6.09,
       "pbv": 0.7,
       "financial_currency": "USD"
     },
